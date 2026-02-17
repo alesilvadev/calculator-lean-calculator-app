@@ -1,0 +1,24 @@
+# Development Dockerfile for Calculator App with Hot Reload
+# This dockerfile is optimized for local development with Vite hot module reloading
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Expose port for Vite dev server
+EXPOSE 3000
+
+# Set environment variables
+ENV NODE_ENV=development
+ENV PORT=3000
+
+# Run Vite dev server with host binding for Docker
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
